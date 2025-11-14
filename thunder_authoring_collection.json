@@ -1,0 +1,28 @@
+{
+  "type": "collection",
+  "name": "Authoring API",
+  "requests": [
+    {
+      "id": "req-health",
+      "name": "Health",
+      "url": "http://127.0.0.1:8000/health",
+      "method": "GET",
+      "headers": [],
+      "body": null
+    },
+    {
+      "id": "req-create-draft",
+      "name": "Create Draft",
+      "url": "http://127.0.0.1:8000/api/authoring/generate",
+      "method": "POST",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" },
+        { "key": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{ \"title\": \"ThunderClient Draft\", \"type_id\": 1, \"category_id\": 1, \"domain_id\": 1 }"
+      }
+    }
+  ]
+}
